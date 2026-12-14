@@ -3,9 +3,6 @@ name: Nasadit na GitHub Pages
 on:
   push:
     branches: [main]
-  workflow_run:
-    workflows: ["Stáhnout fotky ze starého webu"]
-    types: [completed]
   workflow_dispatch:
 
 permissions:
@@ -25,8 +22,6 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: main
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
