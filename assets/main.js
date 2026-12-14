@@ -64,7 +64,7 @@
   const lightbox = document.querySelector("[data-lightbox]");
   const lightboxImg = document.querySelector("[data-lightbox-img]");
   const lightboxCaption = document.querySelector("[data-lightbox-caption]");
-  document.querySelector("[data-gallery]")?.addEventListener("click", (event) => {
+  document.querySelectorAll("[data-gallery]").forEach((g) => g.addEventListener("click", (event) => {
     const trigger = event.target.closest("button[data-full]");
     if (!trigger || !lightbox?.showModal) return;
     const thumb = trigger.querySelector("img");
@@ -72,7 +72,7 @@
     lightboxImg.alt = thumb?.alt ?? "";
     lightboxCaption.textContent = thumb?.alt ?? "";
     lightbox.showModal();
-  });
+  }));
   lightbox?.addEventListener("click", (event) => {
     if (event.target === lightbox) lightbox.close();
   });
