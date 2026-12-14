@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Jednorázově stáhne fotky ze starého WordPress webu do assets/img.
 set -euo pipefail
+mkdir -p "$(dirname "$0")/../assets/img"
 cd "$(dirname "$0")/../assets/img"
 base="https://pedikura-hradec.cz/wp-content/uploads"
 while read -r name path; do
