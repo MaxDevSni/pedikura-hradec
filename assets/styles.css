@@ -266,8 +266,16 @@ a { color: var(--forest); text-underline-offset: 0.2em; }
 @media (max-width: 900px) {
   .hero-grid { grid-template-columns: 1fr; }
   .hero-photo { aspect-ratio: 4 / 3; }
-  .hero-card { left: 1rem; bottom: 1rem; }
-  .hero-quote { position: static; max-width: none; margin-top: 1rem; }
+  .hero-media { display: flex; flex-direction: column; }
+  .hero-card {
+    position: relative; left: auto; bottom: auto; align-self: flex-start;
+    margin: -2.75rem 0 0 1rem; padding: 0.85rem 1.1rem;
+  }
+  .hero-card-value { font-size: 1.1rem; }
+  .hero-quote {
+    position: static; max-width: none; margin-top: 1.25rem;
+    padding: 1.1rem 1.25rem; text-align: center; font-size: 1.02rem;
+  }
 }
 
 /* ---------- Sections ---------- */
@@ -541,7 +549,7 @@ a { color: var(--forest); text-underline-offset: 0.2em; }
   border-radius: 46% 54% 60% 40% / 50% 42% 58% 50%; filter: blur(8px);
 }
 .hero-photo { border-radius: 999px 999px var(--radius-lg) var(--radius-lg); aspect-ratio: 4 / 5.2; }
-@media (max-width: 900px) { .hero-photo { border-radius: 220px 220px var(--radius-lg) var(--radius-lg); aspect-ratio: 4 / 4.2; } }
+@media (max-width: 900px) { .hero-photo { border-radius: 200px 200px var(--radius-lg) var(--radius-lg); aspect-ratio: 4 / 3.8; } }
 
 .hero-photo, .service-photo, .gallery li { position: relative; }
 .hero-photo img, .service-photo img, .gallery img { filter: saturate(0.88) sepia(0.12) brightness(1.03); }
