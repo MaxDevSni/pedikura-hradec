@@ -428,6 +428,11 @@ a { color: var(--forest); text-underline-offset: 0.2em; }
 .products li { overflow: hidden; border-radius: var(--radius); background: var(--white); box-shadow: var(--shadow-sm); }
 .products img { width: 100%; aspect-ratio: 640 / 380; object-fit: cover; }
 .products p { margin: 0; padding: 0.9rem 1.1rem 1.1rem; font-size: 0.93rem; color: var(--ink-soft); }
+.products-single { grid-template-columns: 1fr; max-width: 860px; }
+.products-single li { display: grid; grid-template-columns: minmax(0, 300px) 1fr; align-items: center; }
+.products-single img { aspect-ratio: 1; object-fit: contain; background: var(--white); }
+.products-single p { padding: 1.5rem 1.75rem; font-size: 1rem; }
+@media (max-width: 600px) { .products-single li { grid-template-columns: 1fr; } .products-single img { aspect-ratio: 640 / 380; } }
 .products strong { display: block; color: var(--ink); font-family: var(--font-serif); font-weight: 500; font-size: 1.08rem; }
 
 .lightbox {
